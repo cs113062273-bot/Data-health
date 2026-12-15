@@ -1,0 +1,20 @@
+# weights, arrays, archives, envs
+*.pt
+*.pth
+*.h5
+*.npy
+*.npz
+*.zip
+__pycache__/
+*.pyc
+.venv*/
+vendor/
+models/
+previews/
+去識別化影像/
+
+# v3 unified: large or re-derivable artifacts stay local / shared drive
+output/v3_unified/predictions/prob/
+output/v3_unified/predictions/overlays/
+output/v3_unified/reference_full/
+output/v3_unified/logs/

@@ -1,0 +1,11 @@
+# Python 3.13; install CUDA-enabled PyTorch first (see README_2D.md).
+torch==2.6.0
+monai==1.5.1
+keras==3.15.1
+h5py==3.16.0
+numpy==2.2.6
+scipy==1.16.1
+Pillow==12.3.0
+opencv-python-headless==4.13.0.92
+pymupdf==1.28.2
+requests==2.33.1

@@ -1,0 +1,49 @@
+# Allowlist: ignore everything by default, then re-include code and docs only.
+# Patient data, images, masks, model outputs, archives and spreadsheets stay out of git.
+*
+!*/
+!.gitignore
+!*.py
+!*.md
+!*.toml
+!*.cfg
+!*.ini
+!*.yml
+!*.yaml
+!*.ps1
+!*.sh
+!requirements*.txt
+!hao-2d-pipeline/docs/*.pdf
+!Group7_Image-based treatment HCC (1).pdf
+
+# Environments and caches (re-ignored after the allowlist above)
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Patient data and derived outputs (re-ignored after the allowlist above)
+raw-data/
+processed-data/
+**/output/
+hcc-lr-vs-lt/**/*.xlsx
+hcc-lr-vs-lt/**/*.csv
+*.xlsx
+*.xls
+*.csv
+*.zip
+*.dcm
+*.nii
+*.nii.gz
+*.npy
+*.npz
+*.pt
+*.pth
+*.h5
+*.ckpt
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
+*.ipynb

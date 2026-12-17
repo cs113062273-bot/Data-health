@@ -98,6 +98,16 @@ def _features(raw, block):
     d.loc[block == "B", "tumor_size"] /= 10
     d["tumor_number"] = num(raw["PreOP_number"])
     d["ttv"] = num(raw["TTV_preOP"])
+    # Extra pre-op variables (used by src/best only; SHARED/FULL_FEATURES unchanged).
+    cols = {c.lower().replace(" ", ""): c for c in raw.columns}
+    per_tumor = []
+    for t in "abcde":
+        pair = [num(raw[cols[k]]) for k in (f"pre_tumor{t}1", f"pre_tumor{t}2") if k in cols]
+        if pair:
+            per_tumor.append(pd.concat(pair, axis=1).max(axis=1).where(lambda s: s > 0))
+    ssum = pd.concat(per_tumor, axis=1).sum(axis=1, min_count=1)
+    d["size_sum"] = ssum.where(block != "B", ssum / 10)
+    d["mono"] = num(raw["ratio of monocyte"]) if "ratio of monocyte" in raw else np.nan
     return _derived(d)
 
 
